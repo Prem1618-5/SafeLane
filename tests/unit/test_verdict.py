@@ -67,13 +67,13 @@ def test_critical_security():
     assert decision == "blocked"
 
 @pytest.mark.unit
-def test_verdict_playbook_logic():
-    report = build_verdict([], [], repo="my-repo", head_sha="abc1234")
+async def test_verdict_playbook_logic():
+    report = await build_verdict([], [], repo="my-repo", head_sha="abc1234")
     assert report.decision == "greenlight"
     assert report.rollback_playbook is None
     
     findings = [SecurityFinding(rule_id="R1", severity="critical", file="a.py", evidence="", remediation="")]
-    report = build_verdict([], findings, repo="my-repo", head_sha="abc1234")
+    report = await build_verdict([], findings, repo="my-repo", head_sha="abc1234")
     assert report.decision == "blocked"
     assert report.rollback_playbook is not None
     assert "abc1234" in report.rollback_playbook

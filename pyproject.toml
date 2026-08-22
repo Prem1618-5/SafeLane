@@ -2,7 +2,7 @@
 name = "safelane"
 version = "1.0.0"
 description = "AI-powered pre-deployment risk gate for GitHub pull requests"
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

@@ -1,0 +1,36 @@
+services:
+  # ── Service 1: Fabric Controller (the analysis brain) ────────────────────
+  - type: web
+    name: safelane-fabric
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn safelane.adapters.github:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GITHUB_TOKEN
+        sync: false          # You will fill this in the Render dashboard
+      - key: GITHUB_WEBHOOK_SECRET
+        sync: false
+      - key: SAFELANE_FREE_TIER_LIMIT
+        value: "0"
+      - key: AZURE_OPENAI_ENDPOINT
+        sync: false
+      - key: AZURE_OPENAI_API_KEY
+        sync: false
+      - key: AZURE_OPENAI_DEPLOYMENT
+        sync: false
+
+  # ── Service 2: Setup Platform (the onboarding wizard) ────────────────────
+  - type: web
+    name: safelane-platform
+    runtime: python
+    buildCommand: pip install -r requirements.txt && pip install -r platform/requirements.txt
+    startCommand: uvicorn platform.server.app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ENCRYPTION_KEY
+        sync: false          # You will fill this in the Render dashboard
+      - key: JWT_SECRET
+        sync: false
+      - key: SAFELANE_ORCHESTRATOR_URL
+        sync: false          # Set to your safelane-fabric Render URL after deployment
+      - key: DATABASE_URL
+        sync: false          # Set to Render PostgreSQL connection string
